@@ -1,4 +1,4 @@
-package com.lucascarvalho2508.bancotech;
+package com.lucasCarvalho2508.bancoTech;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

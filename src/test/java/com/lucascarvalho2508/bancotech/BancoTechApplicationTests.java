@@ -1,4 +1,4 @@
-package com.lucascarvalho2508.bancotech;
+package com.lucasCarvalho2508.bancoTech;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
