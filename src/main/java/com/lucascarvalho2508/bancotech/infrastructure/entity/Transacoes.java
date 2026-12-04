@@ -16,8 +16,6 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Data
-@AllArgsConstructor
-@NoArgsConstructor
 @Entity(name = "transacao")
 @Table
 public class Transacoes {
