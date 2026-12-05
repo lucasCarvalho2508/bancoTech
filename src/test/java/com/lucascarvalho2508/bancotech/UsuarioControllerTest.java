@@ -1,4 +1,4 @@
-package com.lucasCarvalho2508.bancoTech;
+package com.lucascarvalho2508.bancotech;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +24,12 @@ class UsuarioControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[*].tipoUsuario")
                         .value(containsInAnyOrder("COMUN", "LOJISTA")))
+                .andExpect(jsonPath("$[0].id").exists())
+                .andExpect(jsonPath("$[0].nomeCompleto").exists())
+                .andExpect(jsonPath("$[0].email").exists())
+                .andExpect(jsonPath("$[0].cpfCnpj").exists())
+                .andExpect(jsonPath("$[0].carteira.id").exists())
+                .andExpect(jsonPath("$[0].carteira.saldo").exists())
                 .andExpect(jsonPath("$[0].senha").doesNotExist());
     }
 }

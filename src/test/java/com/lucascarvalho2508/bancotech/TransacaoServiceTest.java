@@ -1,9 +1,10 @@
-package com.lucasCarvalho2508.bancoTech;
+package com.lucascarvalho2508.bancotech;
 
 import com.lucascarvalho2508.bancotech.business.service.AutorizacaoService;
 import com.lucascarvalho2508.bancotech.business.service.NotificacaoService;
 import com.lucascarvalho2508.bancotech.business.service.TransacaoService;
 import com.lucascarvalho2508.bancotech.controller.DTO.TransacaoRequest;
+import com.lucascarvalho2508.bancotech.controller.DTO.TransacaoResponse;
 import com.lucascarvalho2508.bancotech.infrastructure.repository.CarteiraRepository;
 import com.lucascarvalho2508.bancotech.infrastructure.repository.UsuarioRepository;
 import com.lucascarvalho2508.bancotech.infrastructure.repository.entity.Carteira;
@@ -55,6 +56,37 @@ class TransacaoServiceTest {
                 carteiraRepository.findById(pagador.getCarteira().getId()).orElseThrow().getSaldo());
         assertEquals(new BigDecimal("50.00"),
                 carteiraRepository.findById(recebedor.getCarteira().getId()).orElseThrow().getSaldo());
+    }
+
+    @Test
+    void deveAtualizarOsSaldosERealizarTransferencia() {
+        Usuario pagador = criarUsuario("pagador-sucesso@teste.com", "333", "100.00");
+        Usuario recebedor = criarUsuario("recebedor-sucesso@teste.com", "444", "50.00");
+        when(autorizacaoService.validarTransferencia()).thenReturn(true);
+
+        TransacaoResponse resposta = transacaoService.transferirValor(
+                new TransacaoRequest(new BigDecimal("10.00"), pagador.getId(), recebedor.getId()));
+
+        assertEquals(new BigDecimal("10.00"), resposta.valor());
+        assertEquals(pagador.getId(), resposta.pagadorId());
+        assertEquals(recebedor.getId(), resposta.recebedorId());
+        assertEquals(new BigDecimal("90.00"),
+                carteiraRepository.findById(pagador.getCarteira().getId()).orElseThrow().getSaldo());
+        assertEquals(new BigDecimal("60.00"),
+                carteiraRepository.findById(recebedor.getCarteira().getId()).orElseThrow().getSaldo());
+    }
+
+    @Test
+    void deveRejeitarTransferenciaComSaldoInsuficiente() {
+        Usuario pagador = criarUsuario("pagador-sem-saldo@teste.com", "555", "5.00");
+        Usuario recebedor = criarUsuario("recebedor-sem-saldo@teste.com", "666", "50.00");
+
+        IllegalArgumentException excecao = assertThrows(IllegalArgumentException.class,
+                () -> transacaoService.transferirValor(
+                        new TransacaoRequest(new BigDecimal("10.00"),
+                                pagador.getId(), recebedor.getId())));
+
+        assertEquals("Saldo insuficiente para realizar a transação", excecao.getMessage());
     }
 
     private Usuario criarUsuario(String email, String cpfCnpj, String saldo) {

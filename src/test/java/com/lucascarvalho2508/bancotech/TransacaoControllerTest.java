@@ -1,4 +1,4 @@
-package com.lucasCarvalho2508.bancoTech;
+package com.lucascarvalho2508.bancotech;
 
 import com.jayway.jsonpath.JsonPath;
 import com.lucascarvalho2508.bancotech.business.service.AutorizacaoService;

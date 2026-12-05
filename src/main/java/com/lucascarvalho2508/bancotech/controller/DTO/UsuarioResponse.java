@@ -6,13 +6,17 @@ import com.lucascarvalho2508.bancotech.infrastructure.repository.entity.Usuario;
 public record UsuarioResponse(Long id,
                               String nomeCompleto,
                               String email,
-                              TipoUsuario tipoUsuario) {
+                              String cpfCnpj,
+                              TipoUsuario tipoUsuario,
+                              CarteiraResponse carteira) {
 
     public static UsuarioResponse from(Usuario usuario) {
         return new UsuarioResponse(
                 usuario.getId(),
                 usuario.getNomeCompleto(),
                 usuario.getEmail(),
-                usuario.getTipoUsuario());
+                usuario.getCpfCnpj(),
+                usuario.getTipoUsuario(),
+                CarteiraResponse.from(usuario.getCarteira()));
     }
 }
