@@ -1,4 +1,4 @@
-package com.lucascarvalho2508.bancotech.infrastructure.entity;
+package com.lucascarvalho2508.bancotech.infrastructure.repository.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;

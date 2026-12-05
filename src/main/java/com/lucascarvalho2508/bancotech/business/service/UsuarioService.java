@@ -1,6 +1,6 @@
 package com.lucascarvalho2508.bancotech.business.service;
 
-import com.lucascarvalho2508.bancotech.infrastructure.entity.Usuario;
+import com.lucascarvalho2508.bancotech.infrastructure.repository.entity.Usuario;
 import com.lucascarvalho2508.bancotech.infrastructure.exception.UserNotFound;
 import com.lucascarvalho2508.bancotech.infrastructure.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
